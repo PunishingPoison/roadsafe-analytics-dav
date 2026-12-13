@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1d99b5f538e551d0afa0",
+  "position": {
+    "x": 16,
+    "y": 476,
+    "z": 13,
+    "height": 230,
+    "width": 842,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "weather_label"
+                }
+              },
+              "queryRef": "cleaned_collisions.weather_label",
+              "nativeQueryRef": "weather_label",
+              "active": true,
+              "displayName": "Weather"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "severity_label"
+                }
+              },
+              "queryRef": "cleaned_collisions.severity_label",
+              "nativeQueryRef": "severity_label",
+              "displayName": "Severity"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Total Collisions"
+                }
+              },
+              "queryRef": "cleaned_collisions.Total Collisions",
+              "nativeQueryRef": "Total Collisions"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Collisions by Weather & Severity'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

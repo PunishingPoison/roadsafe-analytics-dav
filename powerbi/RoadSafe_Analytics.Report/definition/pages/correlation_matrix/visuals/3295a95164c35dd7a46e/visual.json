@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3295a95164c35dd7a46e",
+  "position": {
+    "x": 648,
+    "y": 144,
+    "z": 7,
+    "height": 276,
+    "width": 616,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "police_force_name"
+                }
+              },
+              "queryRef": "cleaned_collisions.police_force_name",
+              "nativeQueryRef": "police_force_name",
+              "active": true,
+              "displayName": "Police Force"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "cleaned_collisions.region",
+              "nativeQueryRef": "region",
+              "displayName": "Region"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Total Collisions"
+                }
+              },
+              "queryRef": "cleaned_collisions.Total Collisions",
+              "nativeQueryRef": "Total Collisions",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Fatal Collision %"
+                }
+              },
+              "queryRef": "cleaned_collisions.Fatal Collision %",
+              "nativeQueryRef": "Fatal Collision %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scatter: Collision Volume vs Fatal % (44 Police Forces)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

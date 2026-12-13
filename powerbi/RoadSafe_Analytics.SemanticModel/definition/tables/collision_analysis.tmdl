@@ -1,0 +1,156 @@
+table collision_analysis
+	lineageTag: f080c597-9c90-5468-9064-aae22ad87f84
+
+	measure 'Agg Mean Driver Age' = AVERAGE(collision_analysis[avg_driver_age])
+		formatString: 0.0
+		lineageTag: 2f2252d6-e0ff-50de-b529-f7d419da9ddf
+
+	measure 'Agg Mean Vehicle Age' = AVERAGE(collision_analysis[avg_vehicle_age])
+		formatString: 0.0
+		lineageTag: bd2c1caa-1dd2-5f82-8f10-2fd320e67ece
+
+	measure 'Pearson r (Force Driver vs Vehicle Age)' = VAR Forces = VALUES(cleaned_collisions[police_force_name]) VAR N = COUNTROWS(Forces) VAR MeanX = AVERAGEX(Forces, [Agg Mean Driver Age]) VAR MeanY = AVERAGEX(Forces, [Agg Mean Vehicle Age]) VAR Num = SUMX(Forces, ([Agg Mean Driver Age] - MeanX) * ([Agg Mean Vehicle Age] - MeanY)) VAR Den = SQRT(SUMX(Forces, ([Agg Mean Driver Age] - MeanX)^2) * SUMX(Forces, ([Agg Mean Vehicle Age] - MeanY)^2)) RETURN IF(N > 2 && Den > 0, DIVIDE(Num, Den), BLANK())
+		formatString: 0.000
+		lineageTag: b213b87c-27d3-5ed3-a108-66201a20e82e
+
+	column collision_index
+		dataType: string
+		lineageTag: fc5257fc-a1f7-5ecd-ab83-0545bf4a0317
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column year
+		dataType: int64
+		lineageTag: 57075b56-186a-58fb-b0db-3462b3160015
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column collision_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5bee8ad6-4371-5301-88cd-06c1def440a0
+		summarizeBy: none
+		sourceColumn: collision_date
+
+		variation Variation
+			isDefault
+			relationship: a2f31386-cd31-4905-9c87-2353d14dfaf6
+			defaultHierarchy: LocalDateTable_b72cdc19-26b9-403e-890e-ab64993f710f.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column severity_label
+		dataType: string
+		lineageTag: 274131b1-1aef-5894-b10d-0870be574433
+		summarizeBy: none
+		sourceColumn: severity_label
+
+	column region
+		dataType: string
+		lineageTag: 2e1b047b-fd6a-5a65-95a9-de94dc01abd2
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: region
+
+	column police_force_name
+		dataType: string
+		lineageTag: f385813c-689e-5722-9931-ad798a6b572c
+		summarizeBy: none
+		sourceColumn: police_force_name
+
+	column urban_rural_label
+		dataType: string
+		lineageTag: d2b0c992-b0b3-52a9-a1af-136da183386c
+		summarizeBy: none
+		sourceColumn: urban_rural_label
+
+	column speed_limit_clean
+		dataType: int64
+		lineageTag: e6b4d234-dbb4-5923-b530-a0dd700e5852
+		summarizeBy: sum
+		sourceColumn: speed_limit_clean
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_label
+		dataType: string
+		lineageTag: ce8de7b6-b449-5727-a595-0e6fbca649ac
+		summarizeBy: none
+		sourceColumn: weather_label
+
+	column road_surface_label
+		dataType: string
+		lineageTag: 57b69971-f203-5766-bbcb-a97cf34351e7
+		summarizeBy: none
+		sourceColumn: road_surface_label
+
+	column light_label
+		dataType: string
+		lineageTag: 304f1916-3338-5813-b019-8451ffb3aca5
+		summarizeBy: none
+		sourceColumn: light_label
+
+	column cas_count
+		dataType: int64
+		lineageTag: da2544b1-bf98-5de7-9e01-b90ad4163a6e
+		summarizeBy: sum
+		sourceColumn: cas_count
+
+	column cas_count_bucket
+		dataType: string
+		lineageTag: 3ceb23fd-0bfa-5bc4-87da-6719701bb11b
+		summarizeBy: none
+		sourceColumn: cas_count_bucket
+
+	column cas_fatal
+		dataType: int64
+		lineageTag: b705a0ab-161a-59d2-9c47-cef524e4bed6
+		summarizeBy: sum
+		sourceColumn: cas_fatal
+
+	column cas_serious
+		dataType: int64
+		lineageTag: e63e799c-5d31-5b4a-a613-c33203c1e548
+		summarizeBy: sum
+		sourceColumn: cas_serious
+
+	column cas_slight
+		dataType: int64
+		lineageTag: 349beeb1-4d67-5478-9838-fd55022cef4c
+		summarizeBy: sum
+		sourceColumn: cas_slight
+
+	column veh_count
+		dataType: int64
+		lineageTag: e98c485c-44b1-566f-8541-e11d4547b173
+		summarizeBy: sum
+		sourceColumn: veh_count
+
+	column avg_vehicle_age
+		dataType: double
+		lineageTag: 4b0f7b23-b35a-5da9-bf5f-37b4f6a72c45
+		summarizeBy: sum
+		sourceColumn: avg_vehicle_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_driver_age
+		dataType: double
+		lineageTag: a76bb936-8887-5d0a-9b86-efa3ea3bb512
+		summarizeBy: sum
+		sourceColumn: avg_driver_age
+
+		annotation SummarizationSetBy = Automatic
+
+	partition collision_analysis = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prath\Downloads\DAV_AAT\data\exports\collision_analysis.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"collision_index", type text}, {"year", Int64.Type}, {"collision_date", type date}, {"severity_label", type text}, {"region", type text}, {"police_force_name", type text}, {"urban_rural_label", type text}, {"speed_limit_clean", Int64.Type}, {"weather_label", type text}, {"road_surface_label", type text}, {"light_label", type text}, {"cas_count", Int64.Type}, {"cas_count_bucket", type text}, {"cas_fatal", Int64.Type}, {"cas_serious", Int64.Type}, {"cas_slight", Int64.Type}, {"veh_count", Int64.Type}, {"avg_vehicle_age", type number}, {"avg_driver_age", type number}}, "en-US")
+				in
+				    #"Changed Type"
+

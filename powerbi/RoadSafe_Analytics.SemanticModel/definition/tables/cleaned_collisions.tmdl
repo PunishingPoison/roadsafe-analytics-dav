@@ -1,0 +1,254 @@
+table cleaned_collisions
+	lineageTag: f08d3f7c-4a25-591d-955c-8a6a5219de67
+
+	measure 'Total Collisions' = DISTINCTCOUNT(cleaned_collisions[collision_index])
+		formatString: #,0
+		lineageTag: 42545986-098a-5dce-a362-0b65c196798b
+
+	measure 'Fatal Collisions' = CALCULATE([Total Collisions], cleaned_collisions[collision_severity] = 1)
+		formatString: #,0
+		lineageTag: f691e524-5eb1-540d-aafb-e40a2e6baf40
+
+	measure 'Serious Collisions' = CALCULATE([Total Collisions], cleaned_collisions[collision_severity] = 2)
+		formatString: #,0
+		lineageTag: a1730986-90e8-5a56-8bd8-2a4df54d3f99
+
+	measure 'Slight Collisions' = CALCULATE([Total Collisions], cleaned_collisions[collision_severity] = 3)
+		formatString: #,0
+		lineageTag: eeb2917c-47f2-57a3-af91-f7735e554751
+
+	measure 'Fatal Collision %' = DIVIDE([Fatal Collisions], [Total Collisions], 0)
+		formatString: 0.00%
+		lineageTag: 384d2169-29f7-5f1d-ab22-db381a2d863f
+
+	measure 'KSI Collision %' = DIVIDE([Fatal Collisions] + [Serious Collisions], [Total Collisions], 0)
+		formatString: 0.0%
+		lineageTag: db2bf8f5-2c97-5953-843b-c1a250c98077
+
+	measure 'Avg Casualties per Collision' = DIVIDE([Total Casualties], [Total Collisions], 0)
+		formatString: 0.00
+		lineageTag: c5eb914b-dff3-598c-a6ae-023903977556
+
+	measure 'Weekend Collision %' = DIVIDE(CALCULATE([Total Collisions], cleaned_collisions[is_weekend] = TRUE()), [Total Collisions], 0)
+		formatString: 0.0%
+		lineageTag: f6f0df7f-eeb0-5e24-99cc-55e443eef97c
+
+	measure 'YoY Collision Change %' = VAR CurrentYr = SELECTEDVALUE(cleaned_collisions[year]) VAR PrevCount = CALCULATE([Total Collisions], REMOVEFILTERS(cleaned_collisions[year]), cleaned_collisions[year] = CurrentYr - 1) RETURN IF(NOT ISBLANK(CurrentYr) && PrevCount > 0, DIVIDE([Total Collisions] - PrevCount, PrevCount, 0), BLANK())
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 68ab018a-12bd-51f4-a924-addc637feb23
+
+	column collision_index
+		dataType: string
+		lineageTag: d3839638-ee38-5917-a85e-d9fe936811b8
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column year
+		dataType: int64
+		lineageTag: 217df664-4712-542d-b344-e0656c43b8be
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column collision_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: aa413d4d-6a17-5b05-8827-3080f8d884a8
+		summarizeBy: none
+		sourceColumn: collision_date
+
+		variation Variation
+			isDefault
+			relationship: dbac174e-c816-42e7-8dfe-d6eed6b2c606
+			defaultHierarchy: LocalDateTable_5ea2f84f-242e-4a83-ae4e-e70fd4c06a24.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month
+		dataType: int64
+		lineageTag: 17c00308-0758-5aa1-b15f-6ccf7be304d1
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 7acd3c87-37b3-5867-ad35-12d1a870f6b7
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column quarter
+		dataType: int64
+		lineageTag: 5133b120-7cfa-5814-be8a-b83b7b5e96f1
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_num
+		dataType: int64
+		lineageTag: 6bbfe9da-e73b-5037-bc09-8424ca8cb951
+		summarizeBy: sum
+		sourceColumn: day_of_week_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: d47f25c2-38c8-5082-a9bc-47377c5268cf
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: day_of_week_num
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 04d46e9f-f810-5fee-b6c3-4e9999bdac1a
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column season
+		dataType: string
+		lineageTag: 1030362b-720a-54ce-97cd-b5f6b1b25a29
+		summarizeBy: none
+		sourceColumn: season
+
+	column hour
+		dataType: int64
+		lineageTag: d6aac654-dd4d-54e6-be97-27e8e34e5443
+		summarizeBy: sum
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_category
+		dataType: string
+		lineageTag: cdad76ff-69c8-53ec-a380-bd41316dbbae
+		summarizeBy: none
+		sourceColumn: time_category
+
+	column collision_severity
+		dataType: int64
+		lineageTag: 2a9c83c7-d835-53b2-9ed5-13b1dd7cfca0
+		summarizeBy: sum
+		sourceColumn: collision_severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_label
+		dataType: string
+		lineageTag: 18ffd2f8-5d2c-5384-891b-dd36f1071353
+		summarizeBy: none
+		sourceColumn: severity_label
+
+	column number_of_vehicles
+		dataType: int64
+		lineageTag: 868cde94-8809-504c-85e9-f08666f9340e
+		summarizeBy: sum
+		sourceColumn: number_of_vehicles
+
+	column number_of_casualties
+		dataType: int64
+		lineageTag: abb7a46b-617d-58b3-81fd-97bd6ac6890e
+		summarizeBy: sum
+		sourceColumn: number_of_casualties
+
+	column police_force_name
+		dataType: string
+		lineageTag: 2eebae76-ace3-5291-b2a3-90ff564b8964
+		summarizeBy: none
+		sourceColumn: police_force_name
+
+	column region
+		dataType: string
+		lineageTag: ce9a7368-91dd-589b-8dcd-a9b1fdf44bd4
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: region
+
+	column la_ons_code
+		dataType: string
+		lineageTag: 5c3013ac-79be-5c86-8050-ca4962d049f8
+		summarizeBy: none
+		sourceColumn: la_ons_code
+
+	column urban_rural_label
+		dataType: string
+		lineageTag: 090db4e6-bcc7-53d6-a836-68071f636498
+		summarizeBy: none
+		sourceColumn: urban_rural_label
+
+	column road_type_label
+		dataType: string
+		lineageTag: 17753896-c0d3-5dcf-a82b-875ede690c37
+		summarizeBy: none
+		sourceColumn: road_type_label
+
+	column speed_limit_clean
+		dataType: int64
+		lineageTag: 15072d07-0d72-5a51-acff-7ef04ea80528
+		summarizeBy: sum
+		sourceColumn: speed_limit_clean
+
+		annotation SummarizationSetBy = Automatic
+
+	column junction_label
+		dataType: string
+		lineageTag: 25c9f30d-cc6f-5d7c-b48e-c059ec866dc0
+		summarizeBy: none
+		sourceColumn: junction_label
+
+	column weather_label
+		dataType: string
+		lineageTag: 2104229c-5bab-51ff-9938-8058b957eee5
+		summarizeBy: none
+		sourceColumn: weather_label
+
+	column road_surface_label
+		dataType: string
+		lineageTag: 5d6d2bff-a5a1-57f5-951b-5c5b1232c83c
+		summarizeBy: none
+		sourceColumn: road_surface_label
+
+	column light_label
+		dataType: string
+		lineageTag: 7b984920-1953-5641-a72c-e70a215ee3a9
+		summarizeBy: none
+		sourceColumn: light_label
+
+	column latitude
+		dataType: double
+		lineageTag: cae6aa3c-cbec-5705-857e-e0647a10351b
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		lineageTag: 6d28f281-d4bc-5b19-992b-c6368b24d96b
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_valid_coords
+		dataType: boolean
+		lineageTag: e6bd7592-2a2e-5bc5-bb56-4e8b90d30b8f
+		summarizeBy: none
+		sourceColumn: has_valid_coords
+
+	partition cleaned_collisions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prath\Downloads\DAV_AAT\data\exports\cleaned_collisions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"collision_index", type text}, {"year", Int64.Type}, {"collision_date", type date}, {"month", Int64.Type}, {"month_name", type text}, {"quarter", Int64.Type}, {"day_of_week_num", Int64.Type}, {"day_of_week_name", type text}, {"is_weekend", type logical}, {"season", type text}, {"hour", Int64.Type}, {"time_category", type text}, {"collision_severity", Int64.Type}, {"severity_label", type text}, {"number_of_vehicles", Int64.Type}, {"number_of_casualties", Int64.Type}, {"police_force_name", type text}, {"region", type text}, {"la_ons_code", type text}, {"urban_rural_label", type text}, {"road_type_label", type text}, {"speed_limit_clean", Int64.Type}, {"junction_label", type text}, {"weather_label", type text}, {"road_surface_label", type text}, {"light_label", type text}, {"latitude", type number}, {"longitude", type number}, {"has_valid_coords", type logical}}, "en-US")
+				in
+				    #"Changed Type"
+

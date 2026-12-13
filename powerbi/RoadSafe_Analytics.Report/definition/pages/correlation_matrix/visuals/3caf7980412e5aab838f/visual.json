@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3caf7980412e5aab838f",
+  "position": {
+    "x": 16,
+    "y": 430,
+    "z": 8,
+    "height": 276,
+    "width": 616,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "hour"
+                }
+              },
+              "queryRef": "cleaned_collisions.hour",
+              "nativeQueryRef": "hour",
+              "active": true,
+              "displayName": "Hour"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "day_of_week_name"
+                }
+              },
+              "queryRef": "cleaned_collisions.day_of_week_name",
+              "nativeQueryRef": "day_of_week_name",
+              "active": true,
+              "displayName": "Day"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Total Collisions"
+                }
+              },
+              "queryRef": "cleaned_collisions.Total Collisions",
+              "nativeQueryRef": "Total Collisions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matrix Heatmap: Day of Week × Hour of Day'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

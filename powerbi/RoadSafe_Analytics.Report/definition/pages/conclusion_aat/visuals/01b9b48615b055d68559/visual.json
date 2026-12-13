@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "01b9b48615b055d68559",
+  "position": {
+    "x": 16,
+    "y": 84,
+    "z": 1,
+    "height": 168,
+    "width": 1248,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Problem Statement, Key Empirical Findings & Conclusion",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#0F172A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Problem: National STATS19 records (2.1M+ rows) carry 1:N join hazards, -1 sentinel codes, and spatial scale limits. Findings: 513,801 unique collisions caused 652,821 casualties (1.27/crash; 8,033 fatal) and involved 937,265 vehicles. Fatal collisions are 1.47% overall (24.21% KSI), peaking in volume during afternoon rush hours and in severity on 60–70 mph rural/unlit roads. Mean casualty age is 38.0 yrs (median 35, SD 19.2, IQR 28); mean vehicle age is 8.7 yrs (median 8, SD 5.9). Across 44 police forces, driver age and vehicle age correlate positively (r = 0.484). Conclusion: Grain-safe star-schema modeling + Gestalt visual design converts raw open data into reliable risk intelligence. Limitation: STATS19 covers Great Britain (not global WHO country data) and lacks vehicle-km exposure denominators, so high frequency reflects traffic exposure rather than causal risk.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#475569"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

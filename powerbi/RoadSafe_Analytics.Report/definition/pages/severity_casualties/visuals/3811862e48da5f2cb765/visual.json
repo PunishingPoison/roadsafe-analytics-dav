@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3811862e48da5f2cb765",
+  "position": {
+    "x": 350,
+    "y": 144,
+    "z": 6,
+    "height": 276,
+    "width": 540,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "age_bin_5yr"
+                }
+              },
+              "queryRef": "cleaned_casualties.age_bin_5yr",
+              "nativeQueryRef": "age_bin_5yr",
+              "active": true,
+              "displayName": "Age Bin (yrs)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "Total Casualties"
+                }
+              },
+              "queryRef": "cleaned_casualties.Total Casualties",
+              "nativeQueryRef": "Total Casualties"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D4ED8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Casualty Age Histogram (5-Year Bins)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

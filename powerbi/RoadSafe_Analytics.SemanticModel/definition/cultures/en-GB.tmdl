@@ -1,0 +1,934 @@
+cultureInfo en-GB
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "cleaned_collisions.weather_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "weather_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weather": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.severity_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "severity_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Severity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.region": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "region"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Region": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.hour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "hour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hour of Day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Hour": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.season": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "season"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Season": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.day_of_week_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "day_of_week_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Day of Week": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "month_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.speed_limit_clean": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "speed_limit_clean"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Speed Limit (mph)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.police_force_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "police_force_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Police Force": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.total_collisions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "Total Collisions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Collisions": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.fatal_collisions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "Fatal Collisions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fatal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.fatal_collision_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "Fatal Collision %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fatal %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_collisions.road_surface_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_collisions",
+			          "ConceptualProperty": "road_surface_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Surface": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "collision_analysis.cas_count_bucket": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "collision_analysis",
+			          "ConceptualProperty": "cas_count_bucket"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Casualties / Crash": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.age_bin_5yr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "age_bin_5yr"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Age Bin (yrs)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.casualty_severity_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "casualty_severity_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Severity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.casualty_type_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "casualty_type_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Road User": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.total_casualties": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "Total Casualties"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Casualties": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.mean_casualty_age": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "Mean Casualty Age"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mean Age": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.casualty_median_age": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "Casualty Median Age"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median Age": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.casualty_age_stddev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "Casualty Age StdDev"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "StdDev": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_casualties.casualty_age_iqr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_casualties",
+			          "ConceptualProperty": "Casualty Age IQR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "IQR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cleaned_vehicles.vehicle_type_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cleaned_vehicles",
+			          "ConceptualProperty": "vehicle_type_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vehicle Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_quality_summary.check_category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_quality_summary",
+			          "ConceptualProperty": "check_category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_quality_summary.target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_quality_summary",
+			          "ConceptualProperty": "target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_quality_summary.metric_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_quality_summary",
+			          "ConceptualProperty": "metric_value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Metric": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_quality_summary.details": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_quality_summary",
+			          "ConceptualProperty": "details"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Details": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_dictionary.table": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_dictionary",
+			          "ConceptualProperty": "table"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Table": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_dictionary.column": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_dictionary",
+			          "ConceptualProperty": "column"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Column": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_dictionary.type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_dictionary",
+			          "ConceptualProperty": "type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_dictionary.role": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_dictionary",
+			          "ConceptualProperty": "role"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Role": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "data_dictionary.description": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "data_dictionary",
+			          "ConceptualProperty": "description"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Description": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "relationship_documentation.from_table": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "relationship_documentation",
+			          "ConceptualProperty": "from_table"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "From Table": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "relationship_documentation.to_table": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "relationship_documentation",
+			          "ConceptualProperty": "to_table"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "To Table": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "relationship_documentation.cardinality": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "relationship_documentation",
+			          "ConceptualProperty": "cardinality"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cardinality": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "relationship_documentation.powerbi_cross_filter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "relationship_documentation",
+			          "ConceptualProperty": "powerbi_cross_filter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cross Filter": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "relationship_documentation.notes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "relationship_documentation",
+			          "ConceptualProperty": "notes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Grain Rule": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "academic_aat_matrix.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "academic_aat_matrix",
+			          "ConceptualProperty": "category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "academic_aat_matrix.criterion_or_unit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "academic_aat_matrix",
+			          "ConceptualProperty": "criterion_or_unit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Criterion / Syllabus Unit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "academic_aat_matrix.marks": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "academic_aat_matrix",
+			          "ConceptualProperty": "marks"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Marks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "academic_aat_matrix.powerbi_implementation": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "academic_aat_matrix",
+			          "ConceptualProperty": "powerbi_implementation"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Implementation in Dashboard": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "academic_aat_matrix.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "academic_aat_matrix",
+			          "ConceptualProperty": "status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

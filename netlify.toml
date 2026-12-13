@@ -1,0 +1,13 @@
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_STATIC_MODE = "true"
+
+[[redirects]]
+  from = "/"
+  to = "/data-quality/"
+  status = 302

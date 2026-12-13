@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "d8b4a5a056ea5771b361",
+  "position": {
+    "x": 16,
+    "y": 260,
+    "z": 2,
+    "height": 446,
+    "width": 1248,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "academic_aat_matrix"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "academic_aat_matrix.category",
+              "nativeQueryRef": "category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "academic_aat_matrix"
+                    }
+                  },
+                  "Property": "criterion_or_unit"
+                }
+              },
+              "queryRef": "academic_aat_matrix.criterion_or_unit",
+              "nativeQueryRef": "criterion_or_unit",
+              "displayName": "Criterion / Syllabus Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "academic_aat_matrix"
+                    }
+                  },
+                  "Property": "marks"
+                }
+              },
+              "queryRef": "academic_aat_matrix.marks",
+              "nativeQueryRef": "marks",
+              "displayName": "Marks"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "academic_aat_matrix"
+                    }
+                  },
+                  "Property": "powerbi_implementation"
+                }
+              },
+              "queryRef": "academic_aat_matrix.powerbi_implementation",
+              "nativeQueryRef": "powerbi_implementation",
+              "displayName": "Implementation in Dashboard"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "academic_aat_matrix"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "academic_aat_matrix.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Academic Compliance Matrix (Lab AAT 30M · Lab CIE 30M · DAV Units 1–5 · Certification 5M)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

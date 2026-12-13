@@ -1,0 +1,111 @@
+table cleaned_casualties
+	lineageTag: 78aeca9f-f454-5e7a-aa22-10604a05e953
+
+	measure 'Total Casualties' = COUNTROWS(cleaned_casualties)
+		formatString: #,0
+		lineageTag: fb4f2224-fa8c-5a8b-adcf-74e54e626a7f
+
+	measure 'Fatal Casualties' = CALCULATE([Total Casualties], cleaned_casualties[casualty_severity] = 1)
+		formatString: #,0
+		lineageTag: c3d35de9-a388-52e4-8ae5-493dbadae096
+
+	measure 'Serious Casualties' = CALCULATE([Total Casualties], cleaned_casualties[casualty_severity] = 2)
+		formatString: #,0
+		lineageTag: 3b0deb71-5b74-5203-89bd-b722e0a5fe69
+
+	measure 'Slight Casualties' = CALCULATE([Total Casualties], cleaned_casualties[casualty_severity] = 3)
+		formatString: #,0
+		lineageTag: 4f8a1afe-5906-5f4f-9331-f555c3cb15a4
+
+	measure 'Mean Casualty Age' = AVERAGE(cleaned_casualties[age_clean])
+		formatString: 0.0
+		lineageTag: 29d74d39-d0a0-5499-9aa9-5a8fe6b7ed2e
+
+	measure 'Casualty Median Age' = MEDIAN(cleaned_casualties[age_clean])
+		formatString: 0.0
+		lineageTag: a19c270a-7e5b-59e5-9070-3be8487a723a
+
+	measure 'Casualty Age StdDev' = STDEV.S(cleaned_casualties[age_clean])
+		formatString: 0.0
+		lineageTag: ad55d6ec-7c00-5137-b401-2353c823295c
+
+	measure 'Casualty Age IQR' = PERCENTILE.INC(cleaned_casualties[age_clean], 0.75) - PERCENTILE.INC(cleaned_casualties[age_clean], 0.25)
+		formatString: 0.0
+		lineageTag: 247126ac-38b3-5e23-a8a6-01873f807b5b
+
+	column collision_index
+		dataType: string
+		lineageTag: 1caf116e-c309-5f26-bfc1-27a8cb0395b1
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column vehicle_reference
+		dataType: int64
+		lineageTag: cba9faa5-32de-52b9-9017-c093c712e457
+		summarizeBy: none
+		sourceColumn: vehicle_reference
+
+	column casualty_reference
+		dataType: int64
+		lineageTag: 9977a593-c677-5a0a-91f6-9c88de1c7fda
+		summarizeBy: none
+		sourceColumn: casualty_reference
+
+	column casualty_severity
+		dataType: int64
+		lineageTag: 6fe5d0ee-26d0-5bb8-9de1-89031f019299
+		summarizeBy: none
+		sourceColumn: casualty_severity
+
+	column casualty_severity_label
+		dataType: string
+		lineageTag: ab6c9a9f-5e0c-570d-aa26-4a0db855f818
+		summarizeBy: none
+		sourceColumn: casualty_severity_label
+
+	column casualty_class_label
+		dataType: string
+		lineageTag: ee4aebee-2869-5281-9647-ccddc9f7c58a
+		summarizeBy: none
+		sourceColumn: casualty_class_label
+
+	column casualty_type_label
+		dataType: string
+		lineageTag: 87e2992b-df52-536c-a59f-2b1ddd645d85
+		summarizeBy: none
+		sourceColumn: casualty_type_label
+
+	column casualty_sex_label
+		dataType: string
+		lineageTag: bfedc541-57f3-5445-923e-d4d144838495
+		summarizeBy: none
+		sourceColumn: casualty_sex_label
+
+	column age_clean
+		dataType: int64
+		lineageTag: f802100f-eb42-58ae-829f-c23fc9c8aab0
+		summarizeBy: average
+		sourceColumn: age_clean
+
+	column age_group
+		dataType: string
+		lineageTag: 685ed60c-8661-5dcd-9897-b700d768134f
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column age_bin_5yr
+		dataType: string
+		lineageTag: 6346f2ee-cbac-52f2-b66d-d2aac9aaeda0
+		summarizeBy: none
+		sourceColumn: age_bin_5yr
+
+	partition cleaned_casualties = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prath\Downloads\DAV_AAT\data\exports\cleaned_casualties.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"collision_index", type text}, {"vehicle_reference", Int64.Type}, {"casualty_reference", Int64.Type}, {"casualty_severity", Int64.Type}, {"casualty_severity_label", type text}, {"casualty_class_label", type text}, {"casualty_type_label", type text}, {"casualty_sex_label", type text}, {"age_clean", Int64.Type}, {"age_group", type text}, {"age_bin_5yr", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

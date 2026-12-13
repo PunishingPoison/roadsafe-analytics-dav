@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "eb2c001c6bdc5a0c9118",
+  "position": {
+    "x": 632,
+    "y": 496,
+    "z": 8,
+    "height": 210,
+    "width": 632,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "police_force_name"
+                }
+              },
+              "queryRef": "cleaned_collisions.police_force_name",
+              "nativeQueryRef": "police_force_name",
+              "displayName": "Police Force"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "cleaned_collisions.region",
+              "nativeQueryRef": "region",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Total Collisions"
+                }
+              },
+              "queryRef": "cleaned_collisions.Total Collisions",
+              "nativeQueryRef": "Total Collisions",
+              "displayName": "Collisions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Fatal Collisions"
+                }
+              },
+              "queryRef": "cleaned_collisions.Fatal Collisions",
+              "nativeQueryRef": "Fatal Collisions",
+              "displayName": "Fatal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Fatal Collision %"
+                }
+              },
+              "queryRef": "cleaned_collisions.Fatal Collision %",
+              "nativeQueryRef": "Fatal Collision %",
+              "displayName": "Fatal %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jurisdictional Spatial Density by Police Force'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

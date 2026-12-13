@@ -1,0 +1,24 @@
+relationship 439a471b-f010-5d8a-a699-6515668d02cb
+	fromColumn: cleaned_casualties.collision_index
+	toColumn: cleaned_collisions.collision_index
+
+relationship 5102bd17-9ace-5eaf-ae3f-830d7bd2c633
+	fromColumn: cleaned_vehicles.collision_index
+	toColumn: cleaned_collisions.collision_index
+
+relationship b273295b-f7d2-5ee9-b1cb-0021996c39a9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: collision_analysis.collision_index
+	toColumn: cleaned_collisions.collision_index
+
+relationship dbac174e-c816-42e7-8dfe-d6eed6b2c606
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cleaned_collisions.collision_date
+	toColumn: LocalDateTable_5ea2f84f-242e-4a83-ae4e-e70fd4c06a24.Date
+
+relationship a2f31386-cd31-4905-9c87-2353d14dfaf6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: collision_analysis.collision_date
+	toColumn: LocalDateTable_b72cdc19-26b9-403e-890e-ab64993f710f.Date
+

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "f019d7b33b375fbc9b0f",
+  "position": {
+    "x": 690,
+    "y": 430,
+    "z": 9,
+    "height": 276,
+    "width": 574,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "casualty_severity_label"
+                }
+              },
+              "queryRef": "cleaned_casualties.casualty_severity_label",
+              "nativeQueryRef": "casualty_severity_label",
+              "displayName": "Severity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "Total Casualties"
+                }
+              },
+              "queryRef": "cleaned_casualties.Total Casualties",
+              "nativeQueryRef": "Total Casualties",
+              "displayName": "Casualties"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "Mean Casualty Age"
+                }
+              },
+              "queryRef": "cleaned_casualties.Mean Casualty Age",
+              "nativeQueryRef": "Mean Casualty Age",
+              "displayName": "Mean Age"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "Casualty Median Age"
+                }
+              },
+              "queryRef": "cleaned_casualties.Casualty Median Age",
+              "nativeQueryRef": "Casualty Median Age",
+              "displayName": "Median Age"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "Casualty Age StdDev"
+                }
+              },
+              "queryRef": "cleaned_casualties.Casualty Age StdDev",
+              "nativeQueryRef": "Casualty Age StdDev",
+              "displayName": "StdDev"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_casualties"
+                    }
+                  },
+                  "Property": "Casualty Age IQR"
+                }
+              },
+              "queryRef": "cleaned_casualties.Casualty Age IQR",
+              "nativeQueryRef": "Casualty Age IQR",
+              "displayName": "IQR"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Casualty Age Location & Variability (Unit 2 Spread)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

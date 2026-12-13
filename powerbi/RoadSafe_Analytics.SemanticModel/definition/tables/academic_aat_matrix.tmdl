@@ -1,0 +1,43 @@
+table academic_aat_matrix
+	lineageTag: 84a438e6-97ab-537d-ad8b-fd953449fa78
+
+	column category
+		dataType: string
+		lineageTag: 6271a784-f284-5584-80b1-40baa1835711
+		summarizeBy: none
+		sourceColumn: category
+
+	column criterion_or_unit
+		dataType: string
+		lineageTag: 256d51f7-9fcf-51b7-8d56-0f53216d4f30
+		summarizeBy: none
+		sourceColumn: criterion_or_unit
+
+	column marks
+		dataType: string
+		lineageTag: 1bdf5c07-fdb9-5364-bca2-16730d5566e4
+		summarizeBy: none
+		sourceColumn: marks
+
+	column powerbi_implementation
+		dataType: string
+		lineageTag: dd414524-8160-5f1a-b59e-29cc081e0bbb
+		summarizeBy: none
+		sourceColumn: powerbi_implementation
+
+	column status
+		dataType: string
+		lineageTag: 1365ccaf-b2ed-5089-a143-52b6eff35c65
+		summarizeBy: none
+		sourceColumn: status
+
+	partition academic_aat_matrix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prath\Downloads\DAV_AAT\data\exports\academic_aat_matrix.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"category", type text}, {"criterion_or_unit", type text}, {"marks", type text}, {"powerbi_implementation", type text}, {"status", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

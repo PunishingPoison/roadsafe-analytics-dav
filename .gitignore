@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Generated data, database & Power BI binary cache (raw CSVs are external)
+data/processed/
+data/database/
+data/exports/
+**/.pbi/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+*.abf
+
+# Raw large CSVs
+*.csv
+
+# Env
+.env
+.env.local

@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 856.63088471965034,
+            "y": 399.23180195244356
+          },
+          "nodeIndex": "academic_aat_matrix",
+          "nodeLineageTag": "84a438e6-97ab-537d-ad8b-fd953449fa78",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.63088471965034,
+            "y": 648.463603904887
+          },
+          "nodeIndex": "cleaned_casualties",
+          "nodeLineageTag": "78aeca9f-f454-5e7a-aa22-10604a05e953",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.65368673700027,
+            "y": 303.70507901698204
+          },
+          "nodeIndex": "cleaned_collisions",
+          "nodeLineageTag": "f08d3f7c-4a25-591d-955c-8a6a5219de67",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 455.7646498228633,
+            "y": -50
+          },
+          "nodeIndex": "cleaned_vehicles",
+          "nodeLineageTag": "519df361-1758-536f-a1e4-ff2298a052f7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 106.63005268314407
+          },
+          "nodeIndex": "collision_analysis",
+          "nodeLineageTag": "f080c597-9c90-5468-9064-aae22ad87f84",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140.6308847196503,
+            "y": 399.23180195244356
+          },
+          "nodeIndex": "data_dictionary",
+          "nodeLineageTag": "4c4130ea-3787-584f-a72a-6bfc110c6df2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1424.6308847196503,
+            "y": 411.23180195244356
+          },
+          "nodeIndex": "data_quality_summary",
+          "nodeLineageTag": "c8ae74b8-bafe-5f6b-862c-17dffddc0d00",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1708.6308847196503,
+            "y": 375.23180195244356
+          },
+          "nodeIndex": "relationship_documentation",
+          "nodeLineageTag": "d72a0792-3644-5724-8c45-e4b8b0f21860",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

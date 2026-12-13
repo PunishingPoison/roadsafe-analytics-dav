@@ -1,0 +1,43 @@
+table data_dictionary
+	lineageTag: 4c4130ea-3787-584f-a72a-6bfc110c6df2
+
+	column table
+		dataType: string
+		lineageTag: 72b459e1-865b-5bb1-b024-e0df57d459d6
+		summarizeBy: none
+		sourceColumn: table
+
+	column column
+		dataType: string
+		lineageTag: b0b92ebf-6455-50ab-a714-d31f1d7d8088
+		summarizeBy: none
+		sourceColumn: column
+
+	column type
+		dataType: string
+		lineageTag: d422feb5-317b-5b3e-bee7-8b4b0ca466f7
+		summarizeBy: none
+		sourceColumn: type
+
+	column role
+		dataType: string
+		lineageTag: b840494f-05de-5f63-80ff-b2053e49c8bd
+		summarizeBy: none
+		sourceColumn: role
+
+	column description
+		dataType: string
+		lineageTag: c6ffaf49-d308-55fb-8fa4-83966450c938
+		summarizeBy: none
+		sourceColumn: description
+
+	partition data_dictionary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prath\Downloads\DAV_AAT\data\exports\data_dictionary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"table", type text}, {"column", type text}, {"type", type text}, {"role", type text}, {"description", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

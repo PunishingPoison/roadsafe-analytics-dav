@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "62e9b9ab77505ec69285",
+  "position": {
+    "x": 16,
+    "y": 80,
+    "z": 1,
+    "height": 214,
+    "width": 1248,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "check_category"
+                }
+              },
+              "queryRef": "data_quality_summary.check_category",
+              "nativeQueryRef": "check_category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "target"
+                }
+              },
+              "queryRef": "data_quality_summary.target",
+              "nativeQueryRef": "target",
+              "displayName": "Target"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "metric_value"
+                }
+              },
+              "queryRef": "data_quality_summary.metric_value",
+              "nativeQueryRef": "metric_value",
+              "displayName": "Metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "details"
+                }
+              },
+              "queryRef": "data_quality_summary.details",
+              "nativeQueryRef": "details",
+              "displayName": "Details"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Data Quality Audit & Cleaning Impact Report'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

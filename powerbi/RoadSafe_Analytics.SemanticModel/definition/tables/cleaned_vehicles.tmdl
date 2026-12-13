@@ -1,0 +1,81 @@
+table cleaned_vehicles
+	lineageTag: 519df361-1758-536f-a1e4-ff2298a052f7
+
+	measure 'Total Vehicles Involved' = COUNTROWS(cleaned_vehicles)
+		formatString: #,0
+		lineageTag: 25da085b-9f48-5251-9377-ad25e75a0864
+
+	measure 'Mean Vehicle Age' = AVERAGE(cleaned_vehicles[vehicle_age_clean])
+		formatString: 0.0
+		lineageTag: cd25e29b-af55-54c1-9ca3-b01808fba3e2
+
+	measure 'Vehicle Age Median' = MEDIAN(cleaned_vehicles[vehicle_age_clean])
+		formatString: 0.0
+		lineageTag: 2f62bf9d-084d-5011-8d15-d34481224bd6
+
+	measure 'Vehicle Age StdDev' = STDEV.S(cleaned_vehicles[vehicle_age_clean])
+		formatString: 0.0
+		lineageTag: 533912ab-97eb-5e2f-81c8-b8f671bf2dd4
+
+	measure 'Mean Driver Age' = AVERAGE(cleaned_vehicles[driver_age_clean])
+		formatString: 0.0
+		lineageTag: 3bf99c2b-7cd2-517b-9a0a-0ac9781ae45d
+
+	column collision_index
+		dataType: string
+		lineageTag: 89132f33-c3ea-55f1-94e9-fde58ee9bf30
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column vehicle_reference
+		dataType: int64
+		lineageTag: 4c1b7963-9d86-5689-89e0-62c25efa1bec
+		summarizeBy: none
+		sourceColumn: vehicle_reference
+
+	column vehicle_type_label
+		dataType: string
+		lineageTag: fb959a98-6039-5544-85a0-5517ec4e9502
+		summarizeBy: none
+		sourceColumn: vehicle_type_label
+
+	column vehicle_manoeuvre_label
+		dataType: string
+		lineageTag: c3156fa5-3f12-534a-88d6-1e9d740ca348
+		summarizeBy: none
+		sourceColumn: vehicle_manoeuvre_label
+
+	column driver_sex_label
+		dataType: string
+		lineageTag: a916acd4-2149-5df6-bb53-756fea6c8de5
+		summarizeBy: none
+		sourceColumn: driver_sex_label
+
+	column vehicle_age_clean
+		dataType: int64
+		lineageTag: 3ec88b17-6a7b-5a33-87a2-918081226b95
+		summarizeBy: average
+		sourceColumn: vehicle_age_clean
+
+	column driver_age_clean
+		dataType: int64
+		lineageTag: a5a41724-6691-5eeb-bf09-5812710e4590
+		summarizeBy: average
+		sourceColumn: driver_age_clean
+
+	column engine_capacity_cc
+		dataType: int64
+		lineageTag: 8c31c444-ca1b-5f99-ad7b-3efbeb9e05d3
+		summarizeBy: average
+		sourceColumn: engine_capacity_cc
+
+	partition cleaned_vehicles = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prath\Downloads\DAV_AAT\data\exports\cleaned_vehicles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"collision_index", type text}, {"vehicle_reference", Int64.Type}, {"vehicle_type_label", type text}, {"vehicle_manoeuvre_label", type text}, {"driver_sex_label", type text}, {"vehicle_age_clean", Int64.Type}, {"driver_age_clean", Int64.Type}, {"engine_capacity_cc", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+

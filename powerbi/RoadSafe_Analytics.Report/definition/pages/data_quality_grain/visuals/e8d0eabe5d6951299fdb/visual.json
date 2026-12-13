@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "e8d0eabe5d6951299fdb",
+  "position": {
+    "x": 16,
+    "y": 304,
+    "z": 2,
+    "height": 146,
+    "width": 1248,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "relationship_documentation"
+                    }
+                  },
+                  "Property": "from_table"
+                }
+              },
+              "queryRef": "relationship_documentation.from_table",
+              "nativeQueryRef": "from_table",
+              "displayName": "From Table"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "relationship_documentation"
+                    }
+                  },
+                  "Property": "to_table"
+                }
+              },
+              "queryRef": "relationship_documentation.to_table",
+              "nativeQueryRef": "to_table",
+              "displayName": "To Table"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "relationship_documentation"
+                    }
+                  },
+                  "Property": "cardinality"
+                }
+              },
+              "queryRef": "relationship_documentation.cardinality",
+              "nativeQueryRef": "cardinality",
+              "displayName": "Cardinality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "relationship_documentation"
+                    }
+                  },
+                  "Property": "powerbi_cross_filter"
+                }
+              },
+              "queryRef": "relationship_documentation.powerbi_cross_filter",
+              "nativeQueryRef": "powerbi_cross_filter",
+              "displayName": "Cross Filter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "relationship_documentation"
+                    }
+                  },
+                  "Property": "notes"
+                }
+              },
+              "queryRef": "relationship_documentation.notes",
+              "nativeQueryRef": "notes",
+              "displayName": "Grain Rule"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Star-Schema Relationship & Grain Documentation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

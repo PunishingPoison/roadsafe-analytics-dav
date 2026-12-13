@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "83a3374565e457c3a21a",
+  "position": {
+    "x": 16,
+    "y": 144,
+    "z": 6,
+    "height": 276,
+    "width": 616,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "police_force_name"
+                }
+              },
+              "queryRef": "cleaned_collisions.police_force_name",
+              "nativeQueryRef": "police_force_name",
+              "active": true,
+              "displayName": "Police Force"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "cleaned_collisions.region",
+              "nativeQueryRef": "region",
+              "displayName": "Region"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_collisions"
+                    }
+                  },
+                  "Property": "Total Collisions"
+                }
+              },
+              "queryRef": "cleaned_collisions.Total Collisions",
+              "nativeQueryRef": "Total Collisions"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "collision_analysis"
+                    }
+                  },
+                  "Property": "Agg Mean Driver Age"
+                }
+              },
+              "queryRef": "collision_analysis.Agg Mean Driver Age",
+              "nativeQueryRef": "Agg Mean Driver Age",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "collision_analysis"
+                    }
+                  },
+                  "Property": "Agg Mean Vehicle Age"
+                }
+              },
+              "queryRef": "collision_analysis.Agg Mean Vehicle Age",
+              "nativeQueryRef": "Agg Mean Vehicle Age"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scatter: Mean Driver Age vs Vehicle Age (44 Police Forces)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "531e402135b35449a8c9",
+  "position": {
+    "x": 16,
+    "y": 10,
+    "z": 0,
+    "height": 66,
+    "width": 1248,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "B.M.S. College of Engineering · Dept. of Machine Learning · Data Analysis & Visualization (24AM5PCDAV)",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#0F172A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Academic Year 2026–2027 · Faculty In-charge: Prof. Renuka Devi K · Team: [Member 1 Name / USN] & [Member 2 Name / USN] · UK DfT STATS19 (2021–2025)",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#475569"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
